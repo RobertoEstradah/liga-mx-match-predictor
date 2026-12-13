@@ -36,7 +36,7 @@
   },
   {
    "nombre": "FC Juárez",
-   "ataque": -0.1222,
+   "ataque": -0.1221,
    "defensa": 0.4758
   },
   {
@@ -98,7 +98,7 @@
  "backtest": {
   "desde": "2016-07-01",
   "modelo": {
-   "log_loss": 1.0404,
+   "log_loss": 1.0411,
    "rps": 0.2128,
    "brier": 0.6197,
    "acierto": 0.4862,

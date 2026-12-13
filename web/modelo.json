@@ -1,0 +1,122 @@
+{
+ "actualizado": "2026-12-13",
+ "ultimo_partido": "2026-12-11",
+ "ventaja_local": 0.2292,
+ "rho": -0.0605,
+ "equipos": [
+  {
+   "nombre": "América",
+   "ataque": 0.2461,
+   "defensa": 0.0218
+  },
+  {
+   "nombre": "Atlante",
+   "ataque": -0.4019,
+   "defensa": 0.3061
+  },
+  {
+   "nombre": "Atlas",
+   "ataque": 0.0239,
+   "defensa": 0.3644
+  },
+  {
+   "nombre": "Atlético de San Luis",
+   "ataque": -0.0765,
+   "defensa": 0.2788
+  },
+  {
+   "nombre": "Chivas",
+   "ataque": 0.1436,
+   "defensa": -0.1231
+  },
+  {
+   "nombre": "Cruz Azul",
+   "ataque": 0.3464,
+   "defensa": 0.0269
+  },
+  {
+   "nombre": "FC Juárez",
+   "ataque": -0.1222,
+   "defensa": 0.4758
+  },
+  {
+   "nombre": "León",
+   "ataque": -0.0424,
+   "defensa": 0.2959
+  },
+  {
+   "nombre": "Monterrey",
+   "ataque": 0.1446,
+   "defensa": 0.0929
+  },
+  {
+   "nombre": "Necaxa",
+   "ataque": -0.1052,
+   "defensa": 0.3635
+  },
+  {
+   "nombre": "Pachuca",
+   "ataque": 0.1433,
+   "defensa": 0.0439
+  },
+  {
+   "nombre": "Puebla",
+   "ataque": -0.275,
+   "defensa": 0.3439
+  },
+  {
+   "nombre": "Pumas",
+   "ataque": 0.1008,
+   "defensa": 0.1833
+  },
+  {
+   "nombre": "Querétaro",
+   "ataque": -0.2547,
+   "defensa": 0.2412
+  },
+  {
+   "nombre": "Santos Laguna",
+   "ataque": -0.0887,
+   "defensa": 0.347
+  },
+  {
+   "nombre": "Tigres",
+   "ataque": 0.0308,
+   "defensa": 0.0118
+  },
+  {
+   "nombre": "Tijuana",
+   "ataque": 0.0522,
+   "defensa": 0.1407
+  },
+  {
+   "nombre": "Toluca",
+   "ataque": 0.302,
+   "defensa": 0.0144
+  }
+ ],
+ "backtest": {
+  "desde": "2016-07-01",
+  "modelo": {
+   "log_loss": 1.0404,
+   "rps": 0.2128,
+   "brier": 0.6197,
+   "acierto": 0.4862,
+   "partidos": 3472.0
+  },
+  "casas": {
+   "log_loss": 1.0133,
+   "rps": 0.2068,
+   "brier": 0.6069,
+   "acierto": 0.4957,
+   "partidos": 3472.0
+  },
+  "base": {
+   "log_loss": 1.0707,
+   "rps": 0.2261,
+   "brier": 0.6472,
+   "acierto": 0.4487,
+   "partidos": 3472.0
+  }
+ }
+}

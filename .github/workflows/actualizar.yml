@@ -1,0 +1,36 @@
+name: Actualizar datos y modelo
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"   # lunes 12:00 UTC, después de la jornada del fin de semana
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python pipeline/pipeline.py
+      - run: python pipeline/publicar.py
+      - name: Commit si hay partidos nuevos
+        run: |
+          if git diff --quiet -- data/gold/partidos.csv; then
+            echo "Sin partidos nuevos"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gold web/modelo.json figures
+          git commit -m "Datos y modelo actualizados $(date -u +%F)"
+          git push

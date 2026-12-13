@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liga MX: ¿quién gana? · Modelo Dixon-Coles</title>
+  <meta name="description" content="Probabilidades de resultado y marcador para partidos de la Liga MX con un modelo Dixon-Coles, validado contra las casas de apuestas." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Liga MX · modelo Dixon-Coles</p>
+    <h1>¿Quién gana?</h1>
+    <p class="lead">Probabilidades de resultado y de marcador a partir de los goles de los últimos cuatro años, con más peso a los partidos recientes.</p>
+  </header>
+
+  <main>
+    <section class="tarjeta" aria-labelledby="t-partido">
+      <h2 id="t-partido" class="visually-hidden">Partido</h2>
+      <div class="selector">
+        <label>Local<select id="local"></select></label>
+        <button id="cambiar" type="button" aria-label="Intercambiar local y visita">⇄</button>
+        <label>Visita<select id="visita"></select></label>
+      </div>
+      <div id="resultado" aria-live="polite"></div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="t-confianza">
+      <h2 id="t-confianza">¿Qué tan confiable es?</h2>
+      <p>Predije <span id="n-partidos"></span> partidos desde julio de 2016 reajustando el modelo cada 14 días, siempre con datos anteriores al partido. Comparo contra los momios de cierre de las casas de apuestas (sin su margen) y contra una base que solo usa la frecuencia histórica de local, empate y visita.</p>
+      <table>
+        <thead><tr><th>Pronóstico</th><th class="num">RPS</th><th class="num">Log-loss</th><th class="num">Acierto</th></tr></thead>
+        <tbody id="backtest"></tbody>
+      </table>
+      <p class="nota">Menor es mejor en RPS y log-loss. Usando solo marcadores, el modelo cubre el <strong id="brecha"></strong> de la ventaja que el mercado tiene sobre la base; el mercado además sabe de lesiones, alineaciones y noticias.</p>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="t-ranking">
+      <h2 id="t-ranking">Fuerza de los equipos</h2>
+      <p class="nota">Ataque: goles que anota frente al equipo promedio (1.00). Defensa: goles que recibe frente al promedio; menor es mejor.</p>
+      <table>
+        <thead><tr><th>#</th><th>Equipo</th><th class="num">Ataque</th><th class="num">Defensa</th></tr></thead>
+        <tbody id="ranking"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Datos: <a href="https://football-data.co.uk/mexico.php">football-data.co.uk</a>, hasta el partido del <span id="actualizado"></span>. Se actualiza cada semana con GitHub Actions.</p>
+    <p>Roberto Estrada · <a href="https://github.com/RobertoEstradah/liga-mx-match-predictor">Código</a> · <a href="https://robertoestradah.github.io/Portafolio/">Portafolio</a></p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

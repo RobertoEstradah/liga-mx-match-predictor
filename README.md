@@ -2,7 +2,7 @@
 
 Probabilidades de resultado y de marcador para partidos de la Liga MX. Un pipeline semanal baja los resultados, un modelo Dixon-Coles estima la fuerza de ataque y defensa de cada equipo, y un demo web calcula las probabilidades de cualquier partido.
 
-**Demo:** _(enlace de Vercel)_
+**Demo:** https://liga-mx-match-predictor-web.vercel.app/
 
 ![Demo: Cruz Azul contra Toluca](figures/demo.jpg)
 

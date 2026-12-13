@@ -3,20 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Liga MX: ¿quién gana? · Modelo Dixon-Coles</title>
-  <meta name="description" content="Probabilidades de resultado y marcador para partidos de la Liga MX con un modelo Dixon-Coles, validado contra las casas de apuestas." />
+  <title>Liga MX: probabilidades medidas contra el mercado · Dixon-Coles</title>
+  <meta name="description" content="Probabilidades de resultado y marcador para la Liga MX con un modelo Dixon-Coles que se reentrena cada semana, evaluado con miles de partidos contra las casas de apuestas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <p class="eyebrow">Liga MX · modelo Dixon-Coles</p>
-    <h1>¿Quién gana?</h1>
-    <p class="lead">Probabilidades de resultado y de marcador a partir de los goles de los últimos cuatro años, con más peso a los partidos recientes.</p>
-  </header>
+  <a class="saltar" href="#partido">Saltar al predictor</a>
+  <nav class="nav" aria-label="Principal">
+    <a class="marca" href="#">Liga MX <span>· Dixon-Coles</span></a>
+    <div class="nav-links">
+      <a href="#confianza">Cómo se mide</a>
+      <a href="#equipos">Equipos</a>
+      <a href="https://github.com/RobertoEstradah/liga-mx-match-predictor">GitHub</a>
+    </div>
+  </nav>
 
-  <main>
-    <section class="tarjeta" aria-labelledby="t-partido">
-      <h2 id="t-partido" class="visually-hidden">Partido</h2>
+  <header class="hero">
+    <div class="hero-texto">
+      <h1>Probabilidades de la Liga MX, medidas contra el mercado</h1>
+      <p class="lead">Un modelo Dixon-Coles que se reentrena cada semana con los resultados. Lo probé con <span class="n-partidos">3,472</span> partidos sin ver el marcador: le gana a la base histórica y se acerca a las casas de apuestas, que además saben de lesiones y alineaciones.</p>
+
+      <dl class="kpis">
+        <div class="kpi yo"><dt>Este modelo</dt><dd id="k-rps">0.213</dd></div>
+        <div class="kpi"><dt>Casas de apuestas</dt><dd id="k-casas">0.207</dd></div>
+        <div class="kpi"><dt>Base histórica</dt><dd id="k-base">0.226</dd></div>
+      </dl>
+      <p class="kpi-nota">Error de pronóstico (RPS, menor es mejor) en <span class="n-partidos">3,472</span> partidos desde 2016. El modelo cubre el <strong class="brecha">69 %</strong> de la ventaja del mercado sobre la base.</p>
+
+      <div class="ctas">
+        <a class="btn btn-pri" href="#confianza">Cómo se midió</a>
+        <a class="btn btn-sec" href="https://github.com/RobertoEstradah/liga-mx-match-predictor">Ver el código</a>
+      </div>
+      <p class="estado"><span class="punto" aria-hidden="true"></span>Datos al <span class="actualizado">11 dic 2026</span> · se actualiza cada lunes</p>
+    </div>
+
+    <section id="partido" class="tarjeta hero-tarjeta" aria-labelledby="t-partido">
+      <h2 id="t-partido">Calcula un partido</h2>
       <div class="selector">
         <label>Local<select id="local"></select></label>
         <button id="cambiar" type="button" aria-label="Intercambiar local y visita">⇄</button>
@@ -24,18 +49,24 @@
       </div>
       <div id="resultado" aria-live="polite"></div>
     </section>
+  </header>
 
-    <section class="tarjeta" aria-labelledby="t-confianza">
-      <h2 id="t-confianza">¿Qué tan confiable es?</h2>
-      <p>Predije <span id="n-partidos"></span> partidos desde julio de 2016 reajustando el modelo cada 14 días, siempre con datos anteriores al partido. Comparo contra los momios de cierre de las casas de apuestas (sin su margen) y contra una base que solo usa la frecuencia histórica de local, empate y visita.</p>
+  <main>
+    <section id="detalle-sec" class="tarjeta" aria-label="Marcadores">
+      <div id="detalle"></div>
+    </section>
+
+    <section id="confianza" class="tarjeta" aria-labelledby="t-confianza">
+      <h2 id="t-confianza">Cómo se mide</h2>
+      <p>Predije <span class="n-partidos"></span> partidos desde julio de 2016 reajustando el modelo cada 14 días, siempre con datos anteriores al partido. Comparo contra los momios de cierre de las casas de apuestas (sin su margen) y contra una base que solo usa la frecuencia histórica de local, empate y visita.</p>
       <table>
         <thead><tr><th>Pronóstico</th><th class="num">RPS</th><th class="num">Log-loss</th><th class="num">Acierto</th></tr></thead>
         <tbody id="backtest"></tbody>
       </table>
-      <p class="nota">Menor es mejor en RPS y log-loss. Usando solo marcadores, el modelo cubre el <strong id="brecha"></strong> de la ventaja que el mercado tiene sobre la base; el mercado además sabe de lesiones, alineaciones y noticias.</p>
+      <p class="nota">Menor es mejor en RPS y log-loss. Usando solo marcadores, el modelo cubre el <strong class="brecha"></strong> de la ventaja que el mercado tiene sobre la base; el mercado además sabe de lesiones, alineaciones y noticias.</p>
     </section>
 
-    <section class="tarjeta" aria-labelledby="t-ranking">
+    <section id="equipos" class="tarjeta" aria-labelledby="t-ranking">
       <h2 id="t-ranking">Fuerza de los equipos</h2>
       <p class="nota">Ataque: goles que anota frente al equipo promedio (1.00). Defensa: goles que recibe frente al promedio; menor es mejor.</p>
       <table>
@@ -46,7 +77,7 @@
   </main>
 
   <footer>
-    <p>Datos: <a href="https://football-data.co.uk/mexico.php">football-data.co.uk</a>, hasta el partido del <span id="actualizado"></span>. Se actualiza cada semana con GitHub Actions.</p>
+    <p>Datos: <a href="https://football-data.co.uk/mexico.php">football-data.co.uk</a>, hasta el partido del <span class="actualizado"></span>. Se actualiza cada lunes con GitHub Actions.</p>
     <p>Roberto Estrada · <a href="https://github.com/RobertoEstradah/liga-mx-match-predictor">Código</a> · <a href="https://robertoestradah.github.io/Portafolio/">Portafolio</a></p>
   </footer>
   <script src="app.js"></script>

@@ -77,6 +77,22 @@ Lo que sale:
 - **Los pi-ratings son lo único que aporta**, y poco: cerrarían una cuarta parte de la distancia a las casas, pero el intervalo todavía toca el cero. Altitud, viaje y descanso no mueven el resultado.
 - **Por eso el demo sigue con Dixon-Coles solo.** Un cambio que no se distingue del azar no justifica un modelo más difícil de explicar.
 
+## Experimento: modelo bayesiano dinámico
+
+Como los pi-ratings apuntaban a que la fuerza de los equipos cambia más rápido de lo que Dixon-Coles supone, `pipeline/dinamico.py` deja que el ataque y la defensa de cada equipo den un paseo aleatorio en el tiempo (estilo Koopman y Lit, 2015). Es un modelo de estado: una normal sobre todas las fuerzas, que crece en incertidumbre entre fechas y se actualiza tras cada partido con un filtro de Kalman extendido para observaciones Poisson. No hay reajustes: pronostica cada partido con lo anterior y luego aprende de él. El único parámetro (q, cuánto cambia una fuerza por día) se eligió con 2014–2016.
+
+En los mismos 3,472 partidos del backtest:
+
+| Pronóstico | RPS | Log-loss | Brier |
+|---|---|---|---|
+| Casas de apuestas | 0.2068 | 1.013 | 0.607 |
+| **Dinámico** | **0.2114** | **1.028** | **0.617** |
+| Dixon-Coles | 0.2128 | 1.041 | 0.620 |
+
+- Mejora el RPS en 0.0014 (IC 95 %: 0.0007 a 0.0022): esta vez el intervalo no toca el cero. Gana en 9 de 11 años.
+- Cubre el 76 % de la ventaja de las casas sobre la base (Dixon-Coles, 69 %).
+- Usar las fuerzas promedio da el mismo RPS (0.2113) que promediar sobre su incertidumbre, así que el demo podría usarlo sin cambiar su cálculo.
+
 ## Límites
 
 - Solo usa marcadores: no sabe de lesiones, alineaciones, cambios de técnico ni calendario.

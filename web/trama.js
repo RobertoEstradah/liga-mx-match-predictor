@@ -3,7 +3,10 @@
 (() => {
   const c = document.getElementById('trama'), g = c.getContext('2d');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PASO = 12, TINTA = [111, 107, 99];  // stone-600, con alfa según el campo
+  const PASO = 12;
+  let tinta;  // --trama del tema activo: stone-600 en claro, graphite-400 en oscuro
+  const leer = () => { tinta = getComputedStyle(document.documentElement).getPropertyValue('--trama').trim(); };
+  leer();
   let w, h, visible = true, ultimo = 0;
   const medir = () => {
     const r = devicePixelRatio || 1;
@@ -17,7 +20,7 @@
   const libre = x => w < 900 ? .45 : .3 + .7 * Math.min(1, Math.max(0, (x / w - .38) / .3));
   const dibujar = t => {
     g.clearRect(0, 0, w, h);
-    g.fillStyle = `rgb(${TINTA})`;
+    g.fillStyle = `rgb(${tinta})`;
     for (let y = PASO / 2; y < h; y += PASO) {
       const fila = (Math.round(y / PASO) % 2) * PASO / 2;  // trama a 45°
       for (let x = PASO / 2 + fila; x < w; x += PASO) {
@@ -34,6 +37,7 @@
   };
   medir();
   addEventListener('resize', () => { medir(); if (quieto) dibujar(0); });
+  new MutationObserver(() => { leer(); if (quieto) dibujar(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   if (quieto) return dibujar(0);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(c);
   requestAnimationFrame(bucle);

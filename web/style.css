@@ -1,11 +1,18 @@
-/* Paleta Stone y tipografías del portafolio de Roberto (DESIGN.md). El naranja es dato: el equipo local, como en las gráficas. */
+/* Como el portafolio de Roberto (DESIGN.md): Stone en claro, Graphite en oscuro. El naranja es dato: el equipo local, como en las gráficas. */
 :root {
   --bg: #DAD6CD; --bg-2: #EFEBE2; --card: #FBF6ED; --text: #27241D; --muted: #56524B; --faint: #56524B;
-  --line: rgb(39 36 29 / .12); --ink: #27241D;
+  --ink-rgb: 39 36 29; --line: rgb(var(--ink-rgb) / .12); --ink: #27241D; --ink-hover: #3D3A33; --campo: #FBF6ED; --trama: 111 107 99;
   --local: #D55E00; --local-texto: #A84A00; --empate: #A5A199; --visita: #3D3A33;
   --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #1F1E1C; --bg-2: #262523; --card: #2B2A28; --text: #F8F7F4; --muted: #A3A19F; --faint: #A3A19F;
+  --ink-rgb: 248 247 244; --ink: #F8F7F4; --ink-hover: #D9D7D4; --campo: #333230; --trama: 163 161 159;
+  --local: #F07A2A; --local-texto: #FF9B57; --empate: #6B6862; --visita: #D9D7D4;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -26,6 +33,11 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid
 .nav-links { display: flex; gap: 1.6rem; font-size: .9rem; font-weight: 500; }
 .nav-links a { text-decoration: none; color: var(--muted); transition: color .25s var(--ease); }
 .nav-links a:hover { color: var(--text); }
+.nav-der { display: flex; align-items: center; gap: 1.2rem; }
+.tema { width: 2.25rem; height: 2.25rem; font-size: 1rem; display: grid; place-items: center; background: transparent; }
+.tema:hover { transform: none; background: rgb(var(--ink-rgb) / .06); }
+.tema svg { width: 18px; height: 18px; }
+[data-theme="dark"] .sol, :root:not([data-theme="dark"]) .luna { display: none; }
 
 /* Hero: la evidencia a la izquierda y la herramienta a la derecha, las dos arriba del pliegue */
 .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; padding-top: clamp(2.5rem, 7vw, 5rem); padding-bottom: 2.5rem; }
@@ -43,25 +55,25 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); line-height: 1.05; letter-spacing:
   transition: background .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease); }
 .btn:active { transform: translateY(1px); }
 .btn-pri { background: var(--ink); color: var(--card); }
-.btn-pri:hover { background: #3D3A33; box-shadow: 0 10px 30px rgb(0 0 0 / .14); }
-.btn-sec { border: 1px solid rgb(39 36 29 / .3); }
-.btn-sec:hover { background: rgb(39 36 29 / .05); }
+.btn-pri:hover { background: var(--ink-hover); box-shadow: 0 10px 30px rgb(0 0 0 / .14); }
+.btn-sec { border: 1px solid rgb(var(--ink-rgb) / .3); }
+.btn-sec:hover { background: rgb(var(--ink-rgb) / .05); }
 .estado { margin: 1.4rem 0 0; font-size: .82rem; color: var(--muted); }
-.punto { display: inline-block; vertical-align: middle; margin: -2px .55rem 0 1px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 0 rgb(39 36 29 / .35); animation: latido 2.4s var(--ease) infinite; }
-@keyframes latido { 70% { box-shadow: 0 0 0 7px rgb(39 36 29 / 0); } 100% { box-shadow: 0 0 0 0 rgb(39 36 29 / 0); } }
+.punto { display: inline-block; vertical-align: middle; margin: -2px .55rem 0 1px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 0 rgb(var(--ink-rgb) / .35); animation: latido 2.4s var(--ease) infinite; }
+@keyframes latido { 70% { box-shadow: 0 0 0 7px rgb(var(--ink-rgb) / 0); } 100% { box-shadow: 0 0 0 0 rgb(var(--ink-rgb) / 0); } }
 
 /* Tarjetas */
 main { display: grid; gap: 1.25rem; padding-bottom: 2rem; }
 .tarjeta { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.3rem, 3vw, 2rem); }
-.hero-tarjeta { box-shadow: 0 1px 3px rgb(39 36 29 / .08), 0 12px 40px rgb(39 36 29 / .10); }
+.hero-tarjeta { box-shadow: 0 1px 3px rgb(var(--ink-rgb) / .08), 0 12px 40px rgb(var(--ink-rgb) / .10); }
 h2 { font-size: 1.25rem; letter-spacing: -.02em; font-weight: 600; margin: 0 0 1rem; }
 h3 { font-size: .85rem; margin: 0 0 .6rem; color: var(--muted); font-weight: 600; }
 #detalle-sec { scroll-margin-top: 1rem; }
 
 .selector { display: grid; grid-template-columns: 1fr auto 1fr; gap: .6rem; align-items: end; }
 label { display: grid; gap: .3rem; font-size: .8rem; color: var(--muted); font-weight: 500; }
-select { font: inherit; font-size: .98rem; color: var(--text); padding: .65rem .7rem; border: 1px solid rgb(39 36 29 / .18); border-radius: 16px; background: var(--card); min-width: 0; }
-button { font: inherit; font-size: 1.05rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid rgb(39 36 29 / .18); background: var(--card); cursor: pointer; transition: transform .25s var(--ease); }
+select { font: inherit; font-size: .98rem; color: var(--text); padding: .65rem .7rem; border: 1px solid rgb(var(--ink-rgb) / .18); border-radius: 16px; background: var(--campo); min-width: 0; }
+button { font: inherit; font-size: 1.05rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid rgb(var(--ink-rgb) / .18); background: var(--campo); color: var(--text); cursor: pointer; transition: transform .25s var(--ease); }
 button:hover { transform: rotate(180deg); }
 
 .barra { display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin: 1.6rem 0 .9rem; gap: 2px; }
@@ -98,8 +110,8 @@ tr.yo td { color: var(--local-texto); font-weight: 600; }
 .video-caja { position: relative; border-radius: 16px; overflow: hidden; background: #1F1E1C; aspect-ratio: 16 / 9; }
 .video-caja video { display: block; width: 100%; height: 100%; }
 .btn-video { position: absolute; right: 1rem; bottom: 1rem; width: auto; height: auto; padding: .55rem 1rem; border-radius: 24px; border: 0;
-  background: rgb(251 246 237 / .92); color: var(--text); font-size: .85rem; font-weight: 600; }
-.btn-video:hover { transform: none; background: var(--card); }
+  background: rgb(251 246 237 / .92); color: #27241D; font-size: .85rem; font-weight: 600; }
+.btn-video:hover { transform: none; background: #FBF6ED; }
 .video-sec .nota { margin-bottom: 0; }
 footer { padding-bottom: 3rem; font-size: .85rem; color: var(--muted); }
 

@@ -1,107 +1,108 @@
 {
+ "modelo": "dinamico",
  "actualizado": "2026-12-13",
  "ultimo_partido": "2026-12-11",
- "ventaja_local": 0.2292,
- "rho": -0.0605,
+ "ventaja_local": 0.2611,
+ "rho": -0.06,
  "equipos": [
   {
    "nombre": "América",
-   "ataque": 0.2461,
-   "defensa": 0.0218
+   "ataque": 0.2983,
+   "defensa": -0.0734
   },
   {
    "nombre": "Atlante",
-   "ataque": -0.4019,
-   "defensa": 0.3061
+   "ataque": -0.2626,
+   "defensa": 0.2738
   },
   {
    "nombre": "Atlas",
-   "ataque": 0.0239,
-   "defensa": 0.3644
+   "ataque": 0.0537,
+   "defensa": 0.2942
   },
   {
    "nombre": "Atlético de San Luis",
-   "ataque": -0.0765,
-   "defensa": 0.2788
+   "ataque": 0.0017,
+   "defensa": 0.2192
   },
   {
    "nombre": "Chivas",
-   "ataque": 0.1436,
-   "defensa": -0.1231
+   "ataque": 0.1938,
+   "defensa": -0.1742
   },
   {
    "nombre": "Cruz Azul",
-   "ataque": 0.3464,
-   "defensa": 0.0269
+   "ataque": 0.4109,
+   "defensa": -0.0438
   },
   {
    "nombre": "FC Juárez",
-   "ataque": -0.1221,
-   "defensa": 0.4758
+   "ataque": -0.0689,
+   "defensa": 0.4096
   },
   {
    "nombre": "León",
-   "ataque": -0.0424,
-   "defensa": 0.2959
+   "ataque": 0.0079,
+   "defensa": 0.2282
   },
   {
    "nombre": "Monterrey",
-   "ataque": 0.1446,
-   "defensa": 0.0929
+   "ataque": 0.2012,
+   "defensa": 0.0288
   },
   {
    "nombre": "Necaxa",
-   "ataque": -0.1052,
-   "defensa": 0.3635
+   "ataque": -0.0272,
+   "defensa": 0.2941
   },
   {
    "nombre": "Pachuca",
-   "ataque": 0.1433,
-   "defensa": 0.0439
+   "ataque": 0.2058,
+   "defensa": -0.0203
   },
   {
    "nombre": "Puebla",
-   "ataque": -0.275,
-   "defensa": 0.3439
+   "ataque": -0.2061,
+   "defensa": 0.283
   },
   {
    "nombre": "Pumas",
-   "ataque": 0.1008,
-   "defensa": 0.1833
+   "ataque": 0.1511,
+   "defensa": 0.1172
   },
   {
    "nombre": "Querétaro",
-   "ataque": -0.2547,
-   "defensa": 0.2412
+   "ataque": -0.2035,
+   "defensa": 0.177
   },
   {
    "nombre": "Santos Laguna",
-   "ataque": -0.0887,
-   "defensa": 0.347
+   "ataque": -0.0311,
+   "defensa": 0.2873
   },
   {
    "nombre": "Tigres",
-   "ataque": 0.0308,
-   "defensa": 0.0118
+   "ataque": 0.0853,
+   "defensa": -0.074
   },
   {
    "nombre": "Tijuana",
-   "ataque": 0.0522,
-   "defensa": 0.1407
+   "ataque": 0.1063,
+   "defensa": 0.0863
   },
   {
    "nombre": "Toluca",
-   "ataque": 0.302,
-   "defensa": 0.0144
+   "ataque": 0.3562,
+   "defensa": -0.0525
   }
  ],
  "backtest": {
   "desde": "2016-07-01",
   "modelo": {
-   "log_loss": 1.0411,
-   "rps": 0.2128,
-   "brier": 0.6197,
-   "acierto": 0.4862,
+   "log_loss": 1.0275,
+   "rps": 0.2114,
+   "brier": 0.6166,
+   "acierto": 0.4853,
    "partidos": 3472.0
   },
   "casas": {
@@ -116,6 +117,13 @@
    "rps": 0.2261,
    "brier": 0.6472,
    "acierto": 0.4487,
+   "partidos": 3472.0
+  },
+  "dixon_coles": {
+   "log_loss": 1.0404,
+   "rps": 0.2128,
+   "brier": 0.6197,
+   "acierto": 0.4862,
    "partidos": 3472.0
   }
  }

@@ -1,6 +1,6 @@
-# Liga MX: modelo Dixon-Coles con pipeline de datos
+# Liga MX: modelo bayesiano dinámico con pipeline de datos
 
-Probabilidades de resultado y de marcador para partidos de la Liga MX. Un pipeline semanal baja los resultados, un modelo Dixon-Coles estima la fuerza de ataque y defensa de cada equipo, y un demo web calcula las probabilidades de cualquier partido.
+Probabilidades de resultado y de marcador para partidos de la Liga MX. Un pipeline semanal baja los resultados, un modelo bayesiano dinámico sigue la fuerza de ataque y defensa de cada equipo partido a partido, y un demo web calcula las probabilidades de cualquier partido.
 
 **Demo:** https://liga-mx-match-predictor-web.vercel.app/
 
@@ -8,15 +8,16 @@ Probabilidades de resultado y de marcador para partidos de la Liga MX. Un pipeli
 
 ## Resultado
 
-Para medirlo, predije los 3,472 partidos jugados desde julio de 2016 como si fuera en tiempo real: el modelo se reajusta cada 14 días y solo ve partidos anteriores. Lo comparo contra los momios de cierre de las casas de apuestas (sin su margen) y contra una base que solo usa la frecuencia histórica de local, empate y visita.
+Para medirlo, predije los 3,472 partidos jugados desde julio de 2016 como si fuera en tiempo real: cada pronóstico solo ve partidos anteriores. Dixon-Coles, el modelo con el que empezó el proyecto, se reajusta cada 14 días y queda como referencia. Lo comparo contra los momios de cierre de las casas de apuestas (sin su margen) y contra una base que solo usa la frecuencia histórica de local, empate y visita.
 
 | Pronóstico | RPS | Log-loss | Acierto |
 |---|---|---|---|
 | Casas de apuestas | 0.2068 | 1.013 | 49.6 % |
-| **Modelo Dixon-Coles** | **0.2128** | **1.040** | **48.6 %** |
+| **Modelo dinámico** | **0.2114** | **1.028** | **48.5 %** |
+| Dixon-Coles (referencia) | 0.2128 | 1.040 | 48.6 % |
 | Base (frecuencias) | 0.2261 | 1.071 | 44.9 % |
 
-RPS (*ranked probability score*) es la métrica estándar para resultados ordenados; menor es mejor. El modelo le gana a la base todos los años y cubre el 69 % de la ventaja del mercado sobre la base, usando solo marcadores. El mercado además conoce lesiones, alineaciones y noticias.
+RPS (*ranked probability score*) es la métrica estándar para resultados ordenados; menor es mejor. El modelo le gana a la base todos los años y cubre el 76 % de la ventaja del mercado sobre la base (Dixon-Coles, 69 %), usando solo marcadores. El mercado además conoce lesiones, alineaciones y noticias.
 
 ![RPS por año](figures/01_rps_por_anio.png)
 
@@ -31,13 +32,14 @@ flowchart LR
   A[football-data.co.uk<br>CSV de la Liga MX] --> B[bronze<br>copia por fecha]
   B --> C[silver<br>Parquet tipado]
   C --> D[gold · DuckDB<br>resultado y momios sin margen]
-  D --> E[Dixon-Coles<br>+ backtest]
+  D --> E[Modelo dinámico<br>+ backtest]
   E --> F[web/modelo.json]
   F --> G[Demo en Vercel]
 ```
 
 - **Datos** (`pipeline/pipeline.py`): 4,800+ partidos desde 2012 con resultado y momios promedio de cierre. Bronze guarda cada descarga sin sobrescribirla; silver limpia y tipa; gold quita el margen de las casas con DuckDB. Antes de publicar se revisan duplicados, goles negativos y que las probabilidades sumen 1.
-- **Modelo** (`pipeline/modelo.py`): Dixon-Coles (1997). Los goles de cada equipo siguen una Poisson que depende de su ataque, la defensa rival y la ventaja de local; un parámetro corrige los marcadores bajos (0-0, 1-0, 0-1, 1-1). Usa cuatro años de partidos y cada uno pesa `exp(-0.003 × días)`, así que un partido de hace 231 días cuenta la mitad. El valor 0.003 se eligió con las temporadas 2014–2016, que no entran en la evaluación.
+- **Modelo** (`pipeline/dinamico.py`): bayesiano dinámico, descrito abajo en su experimento; es el que usa el demo.
+- **Referencia** (`pipeline/modelo.py`): Dixon-Coles (1997). Los goles de cada equipo siguen una Poisson que depende de su ataque, la defensa rival y la ventaja de local; un parámetro corrige los marcadores bajos (0-0, 1-0, 0-1, 1-1). Usa cuatro años de partidos y cada uno pesa `exp(-0.003 × días)`, así que un partido de hace 231 días cuenta la mitad. El valor 0.003 se eligió con las temporadas 2014–2016, que no entran en la evaluación.
 - **Backtest** (`pipeline/backtest.py`): walk-forward con reajuste cada 14 días; RPS, log-loss, Brier y acierto.
 - **Demo** (`web/`): HTML, CSS y JavaScript sin dependencias. Hace en el navegador el mismo cálculo que Python (una prueba lo verifica), así que no necesita servidor.
 - **Automatización** (`.github/workflows/actualizar.yml`): cada lunes corre las pruebas, el pipeline y el modelo; si hay partidos nuevos hace commit y Vercel publica el demo.
@@ -75,7 +77,7 @@ Lo que sale:
 
 - **LightGBM empeora.** Con unos 2,800 partidos para entrenar y tres resultados posibles, los árboles aprenden ruido.
 - **Los pi-ratings son lo único que aporta**, y poco: cerrarían una cuarta parte de la distancia a las casas, pero el intervalo todavía toca el cero. Altitud, viaje y descanso no mueven el resultado.
-- **Por eso el demo sigue con Dixon-Coles solo.** Un cambio que no se distingue del azar no justifica un modelo más difícil de explicar.
+- **Por eso no se agregó al demo.** Un cambio que no se distingue del azar no justifica un modelo más difícil de explicar.
 
 ## Experimento: modelo bayesiano dinámico
 
@@ -91,7 +93,7 @@ En los mismos 3,472 partidos del backtest:
 
 - Mejora el RPS en 0.0014 (IC 95 %: 0.0007 a 0.0022): esta vez el intervalo no toca el cero. Gana en 9 de 11 años.
 - Cubre el 76 % de la ventaja de las casas sobre la base (Dixon-Coles, 69 %).
-- Usar las fuerzas promedio da el mismo RPS (0.2113) que promediar sobre su incertidumbre, así que el demo podría usarlo sin cambiar su cálculo.
+- Usar las fuerzas promedio da el mismo RPS (0.2113) que promediar sobre su incertidumbre, así que el demo lo usa con el mismo cálculo de siempre. **Desde el 13 de diciembre de 2026 es el modelo del demo.**
 
 ## Límites
 

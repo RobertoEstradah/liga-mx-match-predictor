@@ -82,7 +82,9 @@ def filtrar(partidos: pd.DataFrame, q: float = 5e-5, s0: float = .3, muestras: i
             th = m + K @ (z - H @ m)
         m, P = th, P - K @ H @ P
         P = (P + P.T) / 2
-    return pd.DataFrame(filas, columns=["fecha", "local", "visita", "d_local", "d_empate", "d_visita", "sd_local", "sd_empate", "sd_visita"])
+    salida = pd.DataFrame(filas, columns=["fecha", "local", "visita", "d_local", "d_empate", "d_visita", "sd_local", "sd_empate", "sd_visita"])
+    salida.attrs["estado"] = {"mu": m[0], "local": m[1], **{e: (m[k], m[k + 1]) for e, k in pos.items()}}  # medias tras el último partido
+    return salida
 
 
 def _rps(p, res):

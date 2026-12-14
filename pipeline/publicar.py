@@ -1,4 +1,6 @@
-"""Corre el backtest, dibuja las gráficas y exporta el modelo actual a web/modelo.json."""
+"""Corre el backtest, dibuja las gráficas y exporta el modelo actual a web/modelo.json.
+
+El demo usa el modelo bayesiano dinámico (dinamico.py); Dixon-Coles se sigue evaluando como referencia."""
 import json
 import sys
 from datetime import date
@@ -8,8 +10,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from backtest import COLS, comparar, predecir
-from modelo import ajustar
+from backtest import COLS, comparar, metricas, predecir
+import dinamico
 from pipeline import GOLD, RAIZ
 
 NARANJA, GRIS, GRIS_CLARO = "#D55E00", "#555555", "#B0B0B0"
@@ -30,7 +32,7 @@ def grafica_rps(pred):
     fig, ax = plt.subplots(figsize=(9, 4.8))
     for col, color, ancho, nombre in [("base", GRIS_CLARO, 1.5, "Base (frecuencias)"),
                                       ("casas", GRIS, 1.5, "Casas de apuestas"),
-                                      ("modelo", NARANJA, 3, "Modelo Dixon-Coles")]:
+                                      ("modelo", NARANJA, 3, "Modelo dinámico")]:
         ax.plot(rps.index, rps[col], color=color, lw=ancho)
         ax.text(rps.index[-1] + 0.15, rps[col].iloc[-1], nombre, color=color, va="center", fontsize=10,
                 fontweight="bold" if col == "modelo" else "normal")
@@ -64,30 +66,37 @@ def grafica_calibracion(pred):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     d = pd.read_csv(GOLD, parse_dates=["fecha"])
-    pred = predecir(d, "2016-07-01")
+    dc = predecir(d, "2016-07-01")
+    din = dinamico.filtrar(d)
+    pred = dc.merge(din.assign(fecha=pd.to_datetime(din.fecha)), on=["fecha", "local", "visita"], validate="one_to_one")
     pred.to_csv(RAIZ / "data" / "gold" / "backtest.csv", index=False, date_format="%Y-%m-%d")
+    dc_cols = pred[COLS].to_numpy()
+    pred[COLS] = pred[["d_local", "d_empate", "d_visita"]].to_numpy()  # "modelo" = dinámico en tablas y gráficas
     tabla = comparar(pred)
+    ok = pred.casa_local.notna().to_numpy()
+    tabla.loc["dixon_coles"] = {**metricas(dc_cols[ok], pred.resultado[ok]), "partidos": ok.sum()}
     print(tabla.round(4).to_string())
     FIG.mkdir(exist_ok=True)
     grafica_rps(pred)
     grafica_calibracion(pred)
 
     hoy = pd.Timestamp(date.today())
-    m = ajustar(d, hoy)
+    est = din.attrs["estado"]
     actuales = sorted(set(d[d.temporada == d.temporada.max()].local))
-    k = [m.equipos.index(e) for e in actuales]
+    # misma fórmula que Dixon-Coles en el navegador: el nivel general de goles (mu) se suma al ataque
     salida = {
+        "modelo": "dinamico",
         "actualizado": hoy.date().isoformat(),
         "ultimo_partido": d.fecha.max().date().isoformat(),
-        "ventaja_local": round(m.ventaja_local, 4),
-        "rho": round(m.rho, 4),
-        "equipos": [{"nombre": e, "ataque": round(float(m.ataque[i]), 4), "defensa": round(float(m.defensa[i]), 4)}
-                    for e, i in zip(actuales, k)],
+        "ventaja_local": round(float(est["local"]), 4),
+        "rho": dinamico.RHO,
+        "equipos": [{"nombre": e, "ataque": round(float(est[e][0] + est["mu"]), 4), "defensa": round(float(est[e][1]), 4)}
+                    for e in actuales],
         "backtest": {"desde": "2016-07-01", **{f: {c: round(float(v), 4) for c, v in tabla.loc[f].items()}
                                                 for f in tabla.index}},
     }
     (RAIZ / "web" / "modelo.json").write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"modelo.json: {len(actuales)} equipos, ventaja local {m.ventaja_local:.3f}, rho {m.rho:.3f}")
+    print(f"modelo.json: {len(actuales)} equipos, ventaja local {est['local']:.3f}")
 
 
 if __name__ == "__main__":

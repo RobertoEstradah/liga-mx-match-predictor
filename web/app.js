@@ -1,4 +1,4 @@
-// Dixon-Coles en el navegador: mismas fórmulas que pipeline/modelo.py.
+// Probabilidades en el navegador con la fórmula de pipeline/modelo.py; las fuerzas vienen del modelo dinámico (pipeline/dinamico.py).
 const MAX_GOLES = 10;
 
 function poisson(lam) {
@@ -99,7 +99,7 @@ if (typeof document !== 'undefined') (async () => {
     <td class="num">${Math.exp(e.defensa - pd).toFixed(2)}</td></tr>`).join('');
 
   const b = m.backtest;
-  $('backtest').innerHTML = [['Casas de apuestas', b.casas], ['Este modelo', b.modelo], ['Base (frecuencias)', b.base]]
+  $('backtest').innerHTML = [['Casas de apuestas', b.casas], ['Este modelo', b.modelo], ...(b.dixon_coles ? [['Dixon-Coles (referencia)', b.dixon_coles]] : []), ['Base (frecuencias)', b.base]]
     .map(([n, x]) => `<tr${n === 'Este modelo' ? ' class="yo"' : ''}><td>${n}</td><td class="num">${x.rps.toFixed(4)}</td><td class="num">${x.log_loss.toFixed(3)}</td><td class="num">${pct(x.acierto)}</td></tr>`).join('');
   const n = b.modelo.partidos.toLocaleString('es-MX');
   const brecha = pct((b.base.rps - b.modelo.rps) / (b.base.rps - b.casas.rps));

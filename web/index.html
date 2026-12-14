@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Liga MX: probabilidades medidas contra el mercado · Dixon-Coles</title>
-  <meta name="description" content="Probabilidades de resultado y marcador para la Liga MX con un modelo Dixon-Coles que se reentrena cada semana, evaluado con miles de partidos contra las casas de apuestas." />
+  <title>Liga MX: probabilidades medidas contra el mercado · modelo dinámico</title>
+  <meta name="description" content="Probabilidades de resultado y marcador para la Liga MX con un modelo bayesiano dinámico que aprende de cada partido, evaluado con miles de partidos contra las casas de apuestas." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
@@ -13,7 +13,7 @@
 <body>
   <a class="saltar" href="#partido">Saltar al predictor</a>
   <nav class="nav" aria-label="Principal">
-    <a class="marca" href="#">Liga MX <span>· Dixon-Coles</span></a>
+    <a class="marca" href="#">Liga MX <span>· modelo dinámico</span></a>
     <div class="nav-links">
       <a href="#como-funciona">Video</a>
       <a href="#confianza">Cómo se mide</a>
@@ -25,7 +25,7 @@
   <header class="hero">
     <div class="hero-texto">
       <h1>Probabilidades de la Liga MX, medidas contra el mercado</h1>
-      <p class="lead">Un modelo Dixon-Coles que se reentrena cada semana con los resultados. Lo probé con <span class="n-partidos">3,472</span> partidos sin ver el marcador: le gana a la base histórica y se acerca a las casas de apuestas, que además saben de lesiones y alineaciones.</p>
+      <p class="lead">Un modelo bayesiano dinámico: la fuerza de cada equipo cambia con cada resultado. Lo probé con <span class="n-partidos">3,472</span> partidos sin ver el marcador: le gana a la base histórica y se acerca a las casas de apuestas, que además saben de lesiones y alineaciones.</p>
 
       <dl class="kpis">
         <div class="kpi yo"><dt>Este modelo</dt><dd id="k-rps">0.213</dd></div>
@@ -69,7 +69,7 @@
 
     <section id="confianza" class="tarjeta" aria-labelledby="t-confianza">
       <h2 id="t-confianza">Cómo se mide</h2>
-      <p>Predije <span class="n-partidos"></span> partidos desde julio de 2016 reajustando el modelo cada 14 días, siempre con datos anteriores al partido. Comparo contra los momios de cierre de las casas de apuestas (sin su margen) y contra una base que solo usa la frecuencia histórica de local, empate y visita.</p>
+      <p>Predije <span class="n-partidos"></span> partidos desde julio de 2016 como si fuera en tiempo real: el modelo pronostica cada partido solo con los anteriores y después aprende de él. Dixon-Coles, el modelo con el que empezó el proyecto, queda como referencia. Comparo contra los momios de cierre de las casas de apuestas (sin su margen) y contra una base que solo usa la frecuencia histórica de local, empate y visita.</p>
       <table>
         <thead><tr><th>Pronóstico</th><th class="num">RPS</th><th class="num">Log-loss</th><th class="num">Acierto</th></tr></thead>
         <tbody id="backtest"></tbody>

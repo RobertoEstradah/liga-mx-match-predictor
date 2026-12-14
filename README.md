@@ -52,6 +52,31 @@ python -m pytest -q             # pruebas (la de JavaScript necesita Node)
 python -m http.server 8000 --directory web
 ```
 
+## Experimento: ¿machine learning sobre Dixon-Coles?
+
+`pipeline/ml.py` prueba si un modelo de machine learning corrige a Dixon-Coles con variables que él no ve (`pipeline/variables.py`, calculadas solo con partidos anteriores; una prueba lo verifica):
+
+- **pi-ratings** (Constantinou y Fenton, 2013): un rating de local y otro de visita por equipo, actualizados partido a partido.
+- **Elo** con diferencia de goles.
+- **Sede:** altitud del estadio (Toluca a 2,660 m, Pachuca a 2,400 m) y kilómetros que viaja la visita.
+- **Descanso** de cada equipo.
+
+Entran junto con las probabilidades de Dixon-Coles fuera de muestra; los momios nunca son variable. Walk-forward por semestres, 2,807 partidos de julio de 2018 a diciembre de 2026:
+
+| Pronóstico | RPS | Log-loss | ΔRPS vs Dixon-Coles (IC 95 %) |
+|---|---|---|---|
+| Casas de apuestas | 0.2056 | 1.007 | |
+| Logística: Dixon-Coles + pi-ratings | 0.2104 | 1.022 | −0.0015 (−0.0031 a +0.0001) |
+| Logística: Dixon-Coles + todas | 0.2106 | 1.024 | −0.0012 (−0.0031 a +0.0007) |
+| **Dixon-Coles** | **0.2118** | **1.034** | |
+| LightGBM: Dixon-Coles + todas | 0.2138 | 1.039 | +0.0020 (−0.0005 a +0.0044) |
+
+Lo que sale:
+
+- **LightGBM empeora.** Con unos 2,800 partidos para entrenar y tres resultados posibles, los árboles aprenden ruido.
+- **Los pi-ratings son lo único que aporta**, y poco: cerrarían una cuarta parte de la distancia a las casas, pero el intervalo todavía toca el cero. Altitud, viaje y descanso no mueven el resultado.
+- **Por eso el demo sigue con Dixon-Coles solo.** Un cambio que no se distingue del azar no justifica un modelo más difícil de explicar.
+
 ## Límites
 
 - Solo usa marcadores: no sabe de lesiones, alineaciones, cambios de técnico ni calendario.

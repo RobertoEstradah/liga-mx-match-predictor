@@ -3,3 +3,4 @@ data/silver/
 __pycache__/
 .pytest_cache/
 .vercel
+data/gold/ml.csv

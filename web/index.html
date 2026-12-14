@@ -15,6 +15,7 @@
   <nav class="nav" aria-label="Principal">
     <a class="marca" href="#">Liga MX <span>· Dixon-Coles</span></a>
     <div class="nav-links">
+      <a href="#como-funciona">Video</a>
       <a href="#confianza">Cómo se mide</a>
       <a href="#equipos">Equipos</a>
       <a href="https://github.com/RobertoEstradah/liga-mx-match-predictor">GitHub</a>
@@ -56,6 +57,16 @@
       <div id="detalle"></div>
     </section>
 
+    <section id="como-funciona" class="tarjeta video-sec" aria-labelledby="t-video">
+      <h2 id="t-video">Cómo funciona en 30 segundos</h2>
+      <div class="video-caja">
+        <video id="video" src="como-funciona.mp4" poster="como-funciona.jpg" muted loop playsinline preload="metadata"
+          aria-describedby="video-desc"></video>
+        <button id="sonido" class="btn-video" type="button" aria-pressed="false">Activar sonido</button>
+      </div>
+      <p id="video-desc" class="nota">De 4,800 partidos a una probabilidad: ataque y defensa de cada equipo, todos los marcadores posibles de Cruz Azul vs Toluca y la prueba contra las casas de apuestas.</p>
+    </section>
+
     <section id="confianza" class="tarjeta" aria-labelledby="t-confianza">
       <h2 id="t-confianza">Cómo se mide</h2>
       <p>Predije <span class="n-partidos"></span> partidos desde julio de 2016 reajustando el modelo cada 14 días, siempre con datos anteriores al partido. Comparo contra los momios de cierre de las casas de apuestas (sin su margen) y contra una base que solo usa la frecuencia histórica de local, empate y visita.</p>
@@ -81,5 +92,20 @@
     <p>Roberto Estrada · <a href="https://github.com/RobertoEstradah/liga-mx-match-predictor">Código</a> · <a href="https://robertoestradah.github.io/Portafolio/">Portafolio</a></p>
   </footer>
   <script src="app.js"></script>
+  <script>
+    // El video arranca solo, sin sonido, cuando se ve; con movimiento reducido espera a que lo pidan.
+    (() => {
+      const v = document.getElementById('video'), b = document.getElementById('sonido');
+      const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (quieto) { v.controls = true; b.hidden = true; return; }
+      new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .4 }).observe(v);
+      b.addEventListener('click', () => {
+        v.muted = !v.muted;
+        if (!v.muted) { v.currentTime = 0; v.play(); }
+        b.textContent = v.muted ? 'Activar sonido' : 'Silenciar';
+        b.setAttribute('aria-pressed', String(!v.muted));
+      });
+    })();
+  </script>
 </body>
 </html>
